@@ -62,6 +62,39 @@
 * unstructured data
 * application development agility
 
+## Types of NoSQL Databases
+* There are categories:  
+1. Key value - Simplest NoSQL database, data store as key value pair - Mem cached, Redis
+2. Columnar - columns of data to be store instead of rows - Cassandra, Hbase, Bigtable
+3. **Document Base** - Each key with a complex data structure - document - MongoDB, CouchDB
+4. Graph Store - store data about network such as network connection - Neo4J, Oracle NoSQL
+
+## Consistency
+* SQL - Follow ACID Property
+* NoSQL - Follows BASE Property
+
+### ACID (Atomic-Consistent-Isolated-Durable)
+* Atomic - Transaction - logical unit - work either completed or none of completed
+* Consistent - after end of transaction - data must be left in consistent state
+* Isolated - Modification of data in a transaction must be independent from other transaction
+* Durable - after transaction effect must be permanent to system
+
+### BASE - giving up consistency
+* Basically Available - 
+* Soft State
+* Eventually Consistency
+
+## CAP Theorem
+* For distributed system
+* CAP Theorem states that, there are 3 basic requirement which exist in a special relation when designing application for distributed architecture.
+1. Consistency
+2. Availability
+3. Partition Tolerance
+
+## Before Selection and implementation of NoSQL
+* step 1 - right data model
+* step 2 - Pros and cons of consistency
+* step 3 - Compromise features of RDBMS
 
 
 
