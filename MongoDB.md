@@ -117,10 +117,108 @@ logappend=true
 ```
 * **mongod --config c:\module1\configuration.cfg**
 
+### Installation on Linux 
+* Go to terminal
+* Login as root user - **su**
+* Check OS Build - **uname -m**
+* download tar file of mongodb
+* create a user - useradd user1
+* create password for that user - **passwd user1** and set password
+* create directory - **/opt/mongo**
+* cp mongodb.tgz /opt/mongo
+* cd /opt/mongo
+* tar -xvf mongodb.tgz
+* cd .. -> bin folder should be there
+* mark the new user for these file **chown -R**
+
 ### Command
+1. **use** - use db_name //created new database and current database
 ```
-use db_name //created new database and current database
-db //return current database
+use newDb //create new db or switched to newDb
 ```
 
+2. **db** - return current selected db
 
+3. db.dropDatabase()
+```
+db.dropDatabase() - drop current database
+```
+
+4. show databases - show list of all databases
+
+5. show collections - show list of collections in selected databases
+
+6. db.players.insert({"name": "ranjan"}) - insert item in to collection 
+```
+db.players.insert({"name": "ranjan"})
+or
+db.players.insert([{"name": "ranjan"}, {"name": "Gopal"}, {"name": "Shyam"}])
+```
+7. db.players.find() - list down all the items in collection
+```
+db.players.find()
+```
+
+8. db.players.find().pretty() - pretty formatted
+
+9. db.players.findOne() - find first element from collection
+
+10. db.players.remove({"_id" : ObjectId("59305f3385cdf90196d56481")}) - remove document with this id
+
+11. db.players.remove({"_id" : ObjectId("59305f3385cdf90196d56481")}, {"name":"Gautam"})
+
+12. db.players.drop() - drop collection
+ 
+13. db.players.find({"name": "ranjan"}) - return document with name ranjan
+```
+//matching both the criteria - this is and cretria
+db.players.find(
+  {
+    "name": "ranjan", 
+    "age": 28
+  }
+)
+
+//or criteria
+db.players.find(
+  {
+    $or: [
+      {"position": "Left Wing"},
+      {"position": "Right Wing"}
+    ]
+  }
+)
+
+//greater than or less that - $gt, $gte, $lt, $lte, $ne
+db.players.find(
+  { "age" : {$gt: 30}}
+)
+
+//field what i want to return set to 1, and 0 for not to be return
+db.players.find(
+  { "age" : {$gt: 30}},
+  { "name": 1, "_id": 0 } //_id by default getting returned so explicitly tell not to be return
+)
+
+//use limit() - to reutrn required number of result 
+db.players.find(
+  { "age" : {$gt: 30}}
+).limit(3)  //first 3 document
+
+//use skip() - to reutrn required number of result and skip some document
+db.players.find(
+  { "age" : {$gt: 30}}
+).skip(2)  //skip first 2 document
+ 
+```
+
+14. db.players.findOne({"name": "ranjan"}) - find first document with name ranjan
+
+
+## Indexing
+* Information about query - explain("executionStats") - extra information about your query
+```
+db.players.find(
+  { "age" : {$gt: 30}}
+).explain("executionStats")
+```
