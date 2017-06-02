@@ -214,6 +214,7 @@ db.players.find(
 
 14. db.players.findOne({"name": "ranjan"}) - find first document with name ranjan
 
+15. db.players.find().count() - returns number of documents returned
 
 ## Indexing
 * Information about query - explain("executionStats") - extra information about your query
@@ -221,4 +222,25 @@ db.players.find(
 db.players.find(
   { "age" : {$gt: 30}}
 ).explain("executionStats")
+-> This will return the executionStats details -> which tells, suppose there are 100 documents in this collection -> totalDocExamined - 100
 ```
+
+* Create Index for age - 
+```
+db.users.ensureIndex({"age": 1}) -> return numIndexesBefore - 1, this refers _id and numIndexAfter - 2, this refers age and _id indexes
+```
+* we can check all indexes - 
+```
+db.users.getIndexes() - return all indexes for a collection
+```
+
+* now when you check executionStats with indexed collection
+```
+db.players.find(
+  { "age" : {$gt: 30}}
+).explain("executionStats")
+-> This will return the executionStats details -> which tells, suppose there are 100 documents in this collection -> totalDocExamined - 2
+-> It's not examined all document
+```
+
+
