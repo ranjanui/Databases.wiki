@@ -229,6 +229,7 @@ db.players.find(
 ```
 db.users.ensureIndex({"age": 1}) -> return numIndexesBefore - 1, this refers _id and numIndexAfter - 2, this refers age and _id indexes
 ```
+
 * we can check all indexes - 
 ```
 db.users.getIndexes() - return all indexes for a collection
@@ -243,4 +244,66 @@ db.players.find(
 -> It's not examined all document
 ```
 
+* you can also drop the indexes
+```
+db.users.dropIndex({"age": 1})
+```
 
+### Aggregation & Groups
+* how many users have blue eyes, green eyes, grey eyes - basically based on eye color
+```
+db.users.aggregate(
+  {
+    $group: {
+      _id: "$eyeColor",
+      total: {$sum: 1}
+    }
+  }
+)
+```
+
+* how many users having male / female gender - $sum
+```
+db.users.aggregate(
+  {
+    $group: {
+      _id: "$gender",
+      total: {$sum: 1}
+    }
+  }
+)
+```
+
+* Average age of male and female user - $avg
+```
+db.users.aggregate(
+  {
+    $group: {
+      _id: "$gender",
+      avgAge: {$avg: "$age"}
+    }
+  }
+)
+```
+* similar functions - $max, $min
+* find richest male and female
+```
+db.users.aggregate(
+  {
+    $group: {
+      _id: "$gender",
+      max_assets: {$max: "$balance"}
+    }
+  }
+)
+
+//similarly for min
+db.users.aggregate(
+  {
+    $group: {
+      _id: "$gender",
+      min_assets: {$min: "$balance"}
+    }
+  }
+)
+```
