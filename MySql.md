@@ -3,6 +3,7 @@
 ```
 SET PASSWORD = PASSWORD('your_new_password');
 ```
+* Change root password: user> mysqladmin -u root password ws8dr8as3
 
 * login to mysql
 ```
