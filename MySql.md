@@ -39,3 +39,42 @@ mysql> SET autocommit=0 ; source the_sql_file.sql ; COMMIT ;
 ```
 c:/ mysqldump -u root -p password dbName > filename.sql
 ```
+
+## Tutorial
+* SQL - language that database is used
+* MySql - Program that understands SQL
+* Mysql Server
+* Table -> column, row(individual entries)
+* language keywords should be capitalized, other things like table name should be in smaller case - by convention
+* Every table must have a primary key
+* Not case sensitive, white space and multiple lines ignored
+
+### Import 
+* mysql -u username -p database_name < file.sql;
+
+### Export
+* mysqldump -u root -p dbName tableName > output.sql //export individual table
+* mysqldump -u root -p dbName > output.sql //export entire database
+
+### Database
+##### Show Databases
+* show databases;
+
+##### Use databases
+* use databases;
+
+##### create database
+* create database databaseName
+
+##### Drop database
+
+
+### Table
+##### Show colums of a table
+* SHOW COLUMNS FROM tableName //list of columns of table tableName
+
+#### Select
+* SELECT city FROM customer //only city
+* SELECT name, city FROM customer //name and city
+* SELECT name, city, marks FROM customer //name, city and marks
+* SELECT * FROM customer //all column
