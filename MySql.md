@@ -100,3 +100,8 @@ c:/ mysqldump -u root -p password dbName > filename.sql
 * Filter data
 * SELECT name, id, state FROM customer WHERE id=21
 * SELECT name, id, state FROM customer WHERE id!=21
+* SELECT name, id, state FROM customer WHERE id<21
+* SELECT name, id, state FROM customer WHERE id>21
+* SELECT name, id, state FROM customer WHERE id<=21
+* SELECT name, id, state FROM customer WHERE id>=21
+* SELECT name, id, state FROM customer WHERE id BETWEEN 21 AND 26
