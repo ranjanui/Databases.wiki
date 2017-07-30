@@ -75,6 +75,28 @@ c:/ mysqldump -u root -p password dbName > filename.sql
 
 #### Select
 * SELECT city FROM customer //only city
+* SELECT customers.city FROM customer //fully qualified name, used while we dealing with multiple table with same column name
 * SELECT name, city FROM customer //name and city
 * SELECT name, city, marks FROM customer //name, city and marks
 * SELECT * FROM customer //all column
+
+#### DISTINCT
+* SELECT DISTINCT city FROM customer;
+
+#### LIMIT
+* SELECT city FROM customer LIMIT 10; //first 10
+* SELECT city FROM customer LIMIT 10, 20; //from 11 to 20,  range
+
+#### Sorting - ORDER BY
+* SELECT name FROM customer ORDER BY name; 
+* SELECT name FROM customer ORDER BY id;
+* SELECT state, city, name FROM `customers` ORDER BY state, name // order by multiple criteria, first state then name
+* SELECT name FROM customer ORDER BY id DESC; //descending order
+* SELECT name FROM customer ORDER BY id ASC; //Ascending order (Default order)
+* SELECT name FROM customer ORDER BY id DESC LIMIT 1; //highest id number
+* SELECT name FROM customer ORDER BY id LIMIT 1; //lowest id number  
+
+#### WHERE 
+* Filter data
+* SELECT name, id, state FROM customer WHERE id=21
+* SELECT name, id, state FROM customer WHERE id!=21
