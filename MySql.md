@@ -154,3 +154,9 @@ c:/ mysqldump -u root -p password dbName > filename.sql
 * SELECT seller_id, COUNT(*) AS items_count FROM items GROUP BY seller_id HAVING COUNT(*)>=3 ORDER BY items_count
 * SELECT seller_id, COUNT(*) AS items_count FROM items GROUP BY seller_id HAVING COUNT(*)>=3 ORDER BY items_count DESC
 
+#### Sub query
+* SELECT name, cost FROM items WHERE cost>(SELECT AVG(cost) FROM items)
+* SELECT name, cost FROM items WHERE cost>(SELECT AVG(cost) FROM items) ORDER BY cost
+* SELECT name, cost FROM items WHERE cost>(SELECT AVG(cost) FROM items) ORDER BY cost DESC
+
+* SELECT name, MIN(cost) FROM items WHERE name LIKE '%boxes of frog%' AND seller_id IN(SELECT seller_id FROM items where name LIKE '%boxes of frog%')
