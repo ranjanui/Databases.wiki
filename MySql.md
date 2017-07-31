@@ -105,3 +105,52 @@ c:/ mysqldump -u root -p password dbName > filename.sql
 * SELECT name, id, state FROM customer WHERE id<=21
 * SELECT name, id, state FROM customer WHERE id>=21
 * SELECT name, id, state FROM customer WHERE id BETWEEN 21 AND 26
+* SELECT name, id, state FROM customer WHERE state='CA'
+* SELECT name, id, state FROM customer WHERE state='CA' AND city='Hollywood'
+* SELECT name, id, state FROM customer WHERE state='CA' OR city='Hollywood'
+
+#### IN and NOT IN
+* used in place of multiple or statement
+* SELECT name, id FROM customer WHERE state='CA' or state='NC' or state='NY'
+* SELECT name, id FROM customer WHERE state IN ('CA', 'NC', 'NY') ORDER BY state
+
+#### wild cards - LIKE (%, _)
+* SELECT name FROM items WHERE name LIKE 'New%' //starts with New
+* SELECT name FROM items WHERE name LIKE '%computer%' //contains computer word
+* SELECT name FROM items WHERE name LIKE 'h%d' //starts with h and ends with d
+* SELECT name FROM items WHERE name LIKE '_ boxes of frog' //match with only one character
+* SELECT name FROM items WHERE name LIKE '% boxes of frog' //match with any number of character
+
+#### Regular Expression - REGEXP
+* SELECT name FROM items WHERE name REGEXP 'new' //contains word new
+* SELECT name FROM items WHERE name REGEXP '.new' //single character before new
+* SELECT name FROM items WHERE name REGEXP 'gold|car' //or - gold or car
+* SELECT name FROM items WHERE name REGEXP '[12345] boxes of frog'
+* SELECT name FROM items WHERE name REGEXP '[^12345] boxes of frog'
+* SELECT name FROM items WHERE name REGEXP '[1-5] boxes of frog' 
+
+#### Custom Column
+* SELECT CONCAT(city, ', ', state) from customers
+* SELECT CONCAT(city, ', ', state) AS address from customers
+* SELECT name, cost from items;
+* SELECT name, cost, cost-1 AS sale from items; //using custom column
+
+#### Function
+* SELECT name, UPPER(name) FROM customers;
+* SELECT cost, SQRT(cost) AS sqrt FROM items;
+
+**Aggregate function** - single output
+* SELECT AVG(cost) FROM items;
+* SELECT SUM(cost) FROM items;
+* SELECT COUNT(name) FROM items WHERE seller_id=6
+* SELECT AVG(cost) FROM items WHERE seller_id=6
+
+**Several Aggregate function at once**
+* SELECT COUNT(*) AS item_count, MAX(cost), AVG(cost) FROM items WHERE seller_id=12
+
+#### GROUP BY
+* SELECT seller_id, COUNT(*) AS items_count FROM items GROUP BY seller_id
+* SELECT seller_id, COUNT(*) AS items_count FROM items GROUP BY seller_id HAVING COUNT(*)>=3 //HAVING is similar to where but used with GROUP BY
+* SELECT seller_id, COUNT(*) AS items_count FROM items GROUP BY seller_id HAVING COUNT(*)>=3 ORDER BY items_count
+* SELECT seller_id, COUNT(*) AS items_count FROM items GROUP BY seller_id HAVING COUNT(*)>=3 ORDER BY items_count DESC
+
