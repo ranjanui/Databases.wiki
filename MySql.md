@@ -160,3 +160,35 @@ c:/ mysqldump -u root -p password dbName > filename.sql
 * SELECT name, cost FROM items WHERE cost>(SELECT AVG(cost) FROM items) ORDER BY cost DESC
 
 * SELECT name, MIN(cost) FROM items WHERE name LIKE '%boxes of frog%' AND seller_id IN(SELECT seller_id FROM items where name LIKE '%boxes of frog%')
+
+
+##### reset root password
+```
+mysql> sudo /etc/init.d/mysql stop
+mysql> sudo mysqld --skip-grant-tables &
+mysql> UPDATE mysql.user SET Password = PASSWORD('YOURNEWPASSWORD') WHERE User = 'root';
+mysql> FLUSH PRIVILEGES;
+mysql> exit;
+mysql> sudo /etc/init.d/mysql start
+```
+
+##### creating new user
+```
+mysql> CREATE USER 'user'@'localhost' IDENTIFIED BY 'password';
+mysql> GRANT ALL PRIVILEGES ON database.table TO 'user'@'localhost';
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'user'@'localhost';
+mysql> GRANT SELECT, INSERT, DELETE, CREATE, UPDATE ON database.* TO 'user'@'localhost';
+mysql> FLUSH PRIVILEGES;
+mysql> DROP USER 'user'@'localhost'
+mysql> SELECT User, Host, Password FROM mysql.user //list all users
+
+ALL PRIVILEGES – grants all privileges to the MySQL user
+CREATE – allows the user to create databases and tables
+DROP - allows the user to drop databases and tables
+DELETE - allows the user to delete rows from specific MySQL table
+INSERT - allows the user to insert rows into specific MySQL table
+SELECT – allows the user to read the database
+UPDATE - allows the user to update table rows
+
+mysql> SHOW GRANTS FOR 'user'@'localhost';
+```
