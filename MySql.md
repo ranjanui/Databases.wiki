@@ -1,3 +1,8 @@
+### Adding/removing users
+* CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'password';
+* GRANT ALL PRIVILEGES ON * . * TO 'newuser'@'localhost';
+*  
+
 # Commands
 * Updating root password for the first time: 
 ```
