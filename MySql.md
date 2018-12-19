@@ -16,11 +16,11 @@ UPDATE- allow them to update table rows
 GRANT OPTION- allows them to grant or remove other users' privileges
 ```
 
-* GRANT type_of_permission ON database_name.table_name TO ‘username’@'localhost’;
-* REVOKE type_of_permission ON database_name.table_name FROM ‘username’@‘localhost’;
-* SHOW GRANTS username;
-* DROP USER ‘username’@‘localhost’;
-
+* GRANT type_of_permission ON database_name.table_name TO 'username'@'localhost';
+* REVOKE type_of_permission ON database_name.table_name FROM 'username'@'localhost';
+* SHOW GRANTS FOR 'techonthenet'@'localhost';
+* DROP USER 'username'@'localhost';
+* SELECT User FROM mysql.user;
 
 ### 1364 Error
 * SHOW VARIABLE LIKE 'sql_mode';
